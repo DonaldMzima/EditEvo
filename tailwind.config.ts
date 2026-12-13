@@ -15,7 +15,7 @@ const config: Config = {
         playhead: '#F87171',
         danger: '#EF4444',
       },
-      fontFamily: { sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'] },
+      fontFamily: { geist: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'] },
       fontSize: { '2xs': ['0.6875rem', '1rem'] },
       boxShadow: { pop: '0 2px 15px -3px rgba(15,23,42,.08), 0 10px 30px -4px rgba(15,23,42,.12)' },
     },

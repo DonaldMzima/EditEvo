@@ -2,8 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
-html, body { background: #ffffff; color: #0F172A; -webkit-font-smoothing: antialiased; }
+body { color: rgb(var(--foreground-rgb)); }
 .tnum { font-variant-numeric: tabular-nums; }
 
 @layer components {

@@ -55,7 +55,7 @@ Without them the editor is open and the sign-in pages say accounts aren't set up
 
 - `npm audit --omit=dev` reports 0 vulnerabilities (Next 16, Clerk 7 and fabric 7 replace versions with known advisories, including the Next.js middleware auth bypass).
 - Uploads are allowed by MIME type only (video, image and audio) and capped at 1 GB; nothing is uploaded to a server.
-- No third-party runtime scripts: the old ffmpeg.wasm load from unpkg and remote background images are gone.
+- No third-party runtime scripts in the editor: the old ffmpeg.wasm load from unpkg is gone.
 - Response headers deny framing and sniffing, set HSTS, a strict referrer policy and a permissions policy.
 
 ## Known limits
