@@ -1,9 +1,6 @@
-import {SignIn} from '@clerk/nextjs'
+import { SignIn } from '@clerk/nextjs'
+import { AuthShell } from '@/components/AuthShell'
 
 export default function SignInPage() {
-  return (
-    <div className="flex items-center justify-center min-h-screen">
-      <SignIn afterSignInUrl={'/editor'} afterSignUpUrl={'/editor'} />
-    </div>
-  )
+  return <AuthShell><SignIn path="/sign-in" signUpUrl="/sign-up" fallbackRedirectUrl="/editor" /></AuthShell>
 }
