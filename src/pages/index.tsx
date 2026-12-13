@@ -11,21 +11,21 @@ const SCENES = [
   { from: 67, to: 100, title: 'See you soon', sub: 'Made with EditEvo', tone: 'from-[#141A2E] via-[#2C3E64] to-[#5B8DEF]' },
 ]
 const TRACKS = [
-  { color: 'bg-track-text', clips: [[4, 30], [38, 62], [71, 96]] },
-  { color: 'bg-track-image', clips: [[0, 34], [67, 100]] },
-  { color: 'bg-track-video', clips: [[34, 67]] },
-  { color: 'bg-track-audio', clips: [[0, 100]], wave: true },
+  { color: 'bg-slate-800', clips: [[4, 30], [38, 62], [71, 96]] },
+  { color: 'bg-slate-600', clips: [[0, 34], [67, 100]] },
+  { color: 'bg-slate-600', clips: [[34, 67]] },
+  { color: 'bg-slate-500', clips: [[0, 100]], wave: true },
 ]
 const FEATURES = [
-  { color: 'bg-track-video', name: 'Video', text: 'Trim, split and layer clips on a timeline that snaps to the playhead and to other clips.' },
-  { color: 'bg-track-text', name: 'Text', text: 'Titles, captions and lower thirds with entrance and exit motion you can scrub frame by frame.' },
-  { color: 'bg-track-image', name: 'Images', text: 'Eight looks plus brightness, contrast, saturation and blur, previewed live on the canvas.' },
-  { color: 'bg-track-audio', name: 'Audio', text: 'Music and voiceover with waveforms on the timeline and volume up to 200% per clip.' },
+  { color: 'bg-tally', name: 'Video', text: 'Trim, split and layer clips on a timeline that snaps to the playhead and to other clips.' },
+  { color: 'bg-brand-blue', name: 'Text', text: 'Titles, captions and lower thirds with entrance and exit motion you can scrub frame by frame.' },
+  { color: 'bg-brand-deep', name: 'Images', text: 'Eight looks plus brightness, contrast, saturation and blur, previewed live on the canvas.' },
+  { color: 'bg-slate-600', name: 'Audio', text: 'Music and voiceover with waveforms on the timeline and volume up to 200% per clip.' },
 ]
 
 export default function Home() {
   return (
-    <div className="min-h-[100dvh] bg-ink-900 text-fg">
+    <div className="min-h-[100dvh] bg-white text-fg">
       <Head><title>EditEvo — edit video in your browser</title></Head>
       <style>{`
         @keyframes sweep { from { left: 0% } to { left: 100% } }
@@ -35,17 +35,17 @@ export default function Home() {
         @media (prefers-reduced-motion: reduce) { .sweep { animation: none; left: 18% } .scene1, .scene2 { animation: none; opacity: 0 } .scene0 { animation: none; opacity: 1 } }
       `}</style>
 
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-        <Logo />
-        <nav className="flex items-center gap-2">
-          <a className="btn-ghost hidden sm:inline-flex" href="https://github.com/DonaldMzima/EditEvo" target="_blank" rel="noopener noreferrer">GitHub</a>
-          {authEnabled && <Link className="btn-ghost" href="/sign-in">Sign in</Link>}
-          <Link className="btn-soft" href="/editor">Open editor</Link>
+      <header className="flex w-full items-center justify-between bg-black px-6 py-3 lg:px-12">
+        <Logo className="text-white" />
+        <nav className="flex items-center gap-1">
+          <a className="btn text-white/75 hover:bg-white/10 hover:text-white" href="https://github.com/DonaldMzima/EditEvo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {authEnabled && <Link className="btn text-white/75 hover:bg-white/10 hover:text-white" href="/sign-in">Sign in</Link>}
+          <Link className="btn-primary" href="/editor">Open editor</Link>
         </nav>
       </header>
 
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-10 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:pt-16">
+        <section className="grid w-full items-center gap-12 bg-gradient-to-b from-ink-700 to-white px-6 pb-20 pt-12 lg:grid-cols-[1fr_1.15fr] lg:px-12 lg:pt-20 xl:gap-20">
           <div>
             <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
               Cut, caption and export video without leaving the tab.
@@ -60,7 +60,7 @@ export default function Home() {
           </div>
 
           {/* live miniature of the editor */}
-          <div aria-hidden="true" className="rounded-2xl border border-ink-600/70 bg-ink-800 p-3 shadow-pop">
+          <div aria-hidden="true" className="rounded-2xl border border-ink-600 bg-white p-3 shadow-pop">
             <div className="relative aspect-video overflow-hidden rounded-lg bg-black">
               {SCENES.map((s, i) => (
                 <div key={s.title} className={`scene${i} absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br ${s.tone}`}>
@@ -69,27 +69,27 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <div className="relative mt-3 space-y-1.5 rounded-lg bg-ink-900 px-2 py-3">
+            <div className="relative mt-3 space-y-1.5 rounded-lg bg-ink-700 px-2 py-3">
               {TRACKS.map((t, i) => (
                 <div key={i} className="relative h-5">
                   {t.clips.map(([a, b]) => (
                     <div key={a} className={`absolute inset-y-0 overflow-hidden rounded ${t.color} opacity-90`} style={{ left: `${a}%`, width: `calc(${b - a}% - 3px)` }}>
-                      {t.wave && <div className="h-full w-full opacity-40" style={{ background: 'repeating-linear-gradient(90deg, #0B101A 0 1px, transparent 1px 4px)', maskImage: 'linear-gradient(transparent 20%, #000 20% 80%, transparent 80%)' }} />}
+                      {t.wave && <div className="h-full w-full opacity-40" style={{ background: 'repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 4px)', maskImage: 'linear-gradient(transparent 20%, #000 20% 80%, transparent 80%)' }} />}
                     </div>
                   ))}
                 </div>
               ))}
               <div className="pointer-events-none absolute inset-y-1 left-2 right-2">
-                <div className="sweep absolute inset-y-0 w-[2px] -translate-x-1/2 bg-tally">
-                  <div className="absolute -left-[4px] -top-1 h-2.5 w-2.5 rotate-45 rounded-sm bg-tally" />
+                <div className="sweep absolute inset-y-0 w-[2px] -translate-x-1/2 bg-playhead">
+                  <div className="absolute -left-[4px] -top-1 h-2.5 w-2.5 rotate-45 rounded-sm bg-playhead" />
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="border-t border-ink-600/60 bg-ink-800/60">
-          <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-10 px-5 py-16 sm:px-8 md:grid-cols-2">
+        <section className="border-y border-ink-600 bg-ink-700">
+          <div className="grid w-full gap-x-12 gap-y-10 px-6 py-16 md:grid-cols-2 lg:px-12 xl:grid-cols-4">
             {FEATURES.map((f) => (
               <div key={f.name} className="flex gap-4">
                 <span className={`mt-1.5 h-3 w-8 shrink-0 rounded-sm ${f.color}`} />
@@ -102,7 +102,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 md:grid-cols-2">
+        <section className="grid w-full gap-12 px-6 py-20 md:grid-cols-2 lg:px-12">
           <div>
             <h2 className="text-2xl font-semibold tracking-tight">Private by default</h2>
             <p className="mt-3 max-w-[32rem] leading-relaxed text-fg-muted">
@@ -115,7 +115,7 @@ export default function Home() {
             <div className="mt-6 flex items-end gap-5">
               {[[16, 9, '16:9'], [9, 16, '9:16'], [1, 1, '1:1'], [4, 5, '4:5']].map(([w, h, l]) => (
                 <div key={l} className="flex flex-col items-center gap-2">
-                  <div className="rounded border-2 border-fg-muted" style={{ width: (Number(w) / Math.max(Number(w), Number(h))) * 56, height: (Number(h) / Math.max(Number(w), Number(h))) * 56 }} />
+                  <div className="rounded border-2 border-tally bg-tally/10" style={{ width: (Number(w) / Math.max(Number(w), Number(h))) * 56, height: (Number(h) / Math.max(Number(w), Number(h))) * 56 }} />
                   <span className="tnum text-xs text-fg-muted">{l}</span>
                 </div>
               ))}
@@ -124,9 +124,9 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-ink-600/60">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-fg-faint sm:px-8">
-          <Logo />
+      <footer className="bg-black">
+        <div className="flex w-full flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-white/60 lg:px-12">
+          <Logo className="text-white" />
           <p>© {new Date().getFullYear()} EditEvo. Built by Donald Mzima.</p>
         </div>
       </footer>

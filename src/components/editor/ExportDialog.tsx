@@ -42,7 +42,7 @@ export const ExportDialog = observer(function ExportDialog({ onClose }: { onClos
 
   return (
     <dialog ref={dialog} onCancel={(e) => { e.preventDefault(); close() }} aria-labelledby="export-title"
-      className="w-[min(480px,calc(100vw-32px))] rounded-2xl bg-ink-800 p-0 text-fg shadow-pop backdrop:bg-ink-950/75 backdrop:backdrop-blur-sm">
+      className="w-[min(480px,calc(100vw-32px))] rounded-2xl bg-white p-0 text-fg shadow-pop backdrop:bg-slate-900/40 backdrop:backdrop-blur-sm">
       <div className="flex items-center justify-between border-b border-ink-600/70 px-5 py-4">
         <h2 id="export-title" className="font-semibold">Export video</h2>
         <button className="icon-btn" onClick={close} aria-label="Close"><MdClose size={18} /></button>
@@ -51,7 +51,7 @@ export const ExportDialog = observer(function ExportDialog({ onClose }: { onClos
         {phase.kind === 'setup' && (noRecorder ? (
           <p className="text-sm text-fg-muted">This browser can&apos;t record video. Open EditEvo in a recent version of Chrome, Edge, Firefox or Safari to export.</p>
         ) : (<>
-          <dl className="grid grid-cols-3 gap-3 rounded-xl bg-ink-900 p-4 text-sm">
+          <dl className="grid grid-cols-3 gap-3 rounded-xl bg-ink-700 p-4 text-sm">
             <div><dt className="label">Resolution</dt><dd className="tnum mt-0.5">{Math.round(store.project.width * scale / 2) * 2}×{Math.round(store.project.height * scale / 2) * 2}</dd></div>
             <div><dt className="label">Length</dt><dd className="tnum mt-0.5">{formatTime(store.duration, false)}</dd></div>
             <div><dt className="label">Frame rate</dt><dd className="tnum mt-0.5">30 fps</dd></div>
@@ -69,7 +69,7 @@ export const ExportDialog = observer(function ExportDialog({ onClose }: { onClos
               { value: 1, label: 'Full resolution' }, { value: 0.667, label: 'Smaller file, faster' }]} />
           </div>
           <p className="text-xs text-fg-muted">Export plays your timeline once in real time while it records. Keep this tab open and visible until it finishes.</p>
-          <button className="btn-primary w-full" onClick={start}>Export {fmt.toUpperCase()}</button>
+          <button className="btn-primary w-full" onClick={start}>Export {fmt === "mp4" ? "MP4" : "WebM"}</button>
         </>))}
 
         {phase.kind === 'rendering' && (

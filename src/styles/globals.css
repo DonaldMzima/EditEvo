@@ -2,35 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
-html, body { background: #0F1522; color: #E7EAF2; -webkit-font-smoothing: antialiased; }
+:root { color-scheme: light; }
+html, body { background: #ffffff; color: #0F172A; -webkit-font-smoothing: antialiased; }
 .tnum { font-variant-numeric: tabular-nums; }
 
 @layer components {
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 h-9 text-sm font-medium transition-colors disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tally/70; }
-  .btn-primary { @apply btn bg-tally text-ink-950 hover:bg-[#FFC266] active:bg-tally-deep; }
+  .btn-primary { @apply btn bg-tally text-white shadow-[0_4px_9px_-4px_rgba(76,98,225,.7)] hover:bg-tally-deep; }
   .btn-ghost { @apply btn text-fg-muted hover:text-fg hover:bg-ink-700; }
   .btn-soft { @apply btn bg-ink-700 text-fg hover:bg-ink-600; }
   .icon-btn { @apply inline-flex h-8 w-8 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-ink-700 hover:text-fg disabled:opacity-30 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tally/70; }
-  .field { @apply h-8 w-full rounded-md border border-ink-600 bg-ink-900 px-2 text-sm text-fg outline-none transition-colors focus:border-tally/70; }
+  .field { @apply h-8 w-full rounded-md border border-ink-500 bg-white px-2 text-sm text-fg outline-none transition-colors focus:border-tally/70; }
   .label { @apply text-xs text-fg-muted; }
 }
 
 input[type='range'] { -webkit-appearance: none; appearance: none; background: transparent; height: 18px; }
-input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #FFB547 var(--p, 0%), #33405E var(--p, 0%)); }
-input[type='range']::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #FFB547 var(--p, 0%), #33405E var(--p, 0%)); }
-input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #E7EAF2; border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
-input[type='range']::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #E7EAF2; border: 0; }
+input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #4C62E1 var(--p, 0%), #CBD5E1 var(--p, 0%)); }
+input[type='range']::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #4C62E1 var(--p, 0%), #CBD5E1 var(--p, 0%)); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; border: 1px solid #CBD5E1; box-shadow: 0 1px 3px rgba(15,23,42,.25); }
+input[type='range']::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 1px solid #CBD5E1; }
 input[type='range']:focus-visible { outline: none; }
-input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(255,181,71,.6); }
+input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(76,98,225,.5); }
 input[type='color'] { -webkit-appearance: none; appearance: none; padding: 0; border: 0; background: none; cursor: pointer; }
 input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
-input[type='color']::-webkit-color-swatch { border: 1px solid rgba(255,255,255,.15); border-radius: 6px; }
+input[type='color']::-webkit-color-swatch { border: 1px solid #CBD5E1; border-radius: 6px; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #33405E; border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
 ::-webkit-scrollbar-track { background: transparent; }
-.canvas-container { box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 30px 80px -20px rgba(0,0,0,.8); }
+.canvas-container { box-shadow: 0 0 0 1px rgba(15,23,42,.08), 0 12px 32px -8px rgba(15,23,42,.25); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

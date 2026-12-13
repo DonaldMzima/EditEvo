@@ -64,13 +64,13 @@ export function Segmented<T extends string | number>(props: {
   value: T; options: { value: T; label: ReactNode; title?: string }[]; onChange: (v: T) => void; label: string
 }) {
   return (
-    <div role="radiogroup" aria-label={props.label} className="flex rounded-lg bg-ink-900 p-0.5">
+    <div role="radiogroup" aria-label={props.label} className="flex rounded-lg bg-ink-700 p-0.5">
       {props.options.map((o) => (
         <button
           key={String(o.value)} role="radio" aria-checked={o.value === props.value} title={o.title}
           onClick={() => props.onChange(o.value)}
           className={`flex h-7 flex-1 items-center justify-center rounded-md text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tally/70 ${
-            o.value === props.value ? 'bg-ink-600 text-fg' : 'text-fg-muted hover:text-fg'}`}
+            o.value === props.value ? 'bg-white text-fg shadow-sm' : 'text-fg-muted hover:text-fg'}`}
         >
           {o.label}
         </button>
@@ -117,5 +117,5 @@ export function Select<T extends string>(props: { label: string; value: T; optio
 }
 
 export function Kbd({ children }: { children: ReactNode }) {
-  return <kbd className="rounded border border-ink-500 bg-ink-800 px-1.5 py-px text-[11px] text-fg-muted">{children}</kbd>
+  return <kbd className="rounded border border-ink-500 bg-ink-700 px-1.5 py-px text-[11px] text-fg-muted">{children}</kbd>
 }

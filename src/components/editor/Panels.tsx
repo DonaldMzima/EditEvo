@@ -46,12 +46,12 @@ const AssetCard = observer(function AssetCard({ asset }: { asset: Asset }) {
     >
       <button onClick={() => store.addAsset(asset)} title={`Add ${asset.name} at the playhead`}
         className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tally/70">
-        <div className="relative aspect-video bg-ink-900">
+        <div className="relative aspect-video bg-ink-600">
           {asset.thumb ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={asset.thumb} alt="" className="h-full w-full object-cover" draggable={false} />
           ) : (
-            <div className="flex h-full items-center px-2 text-track-audio">
+            <div className="flex h-full items-center px-2 text-slate-600">
               {asset.peaks ? <Waveform peaks={asset.peaks} className="h-10 w-full" /> : <MdAudiotrack size={28} className="mx-auto" />}
             </div>
           )}
@@ -75,9 +75,9 @@ const TEXT_PRESETS: (Partial<Clip> & { name: string; preview: string })[] = [
   { name: 'Title', preview: 'text-xl font-bold', fontSize: 100, fontWeight: 700, animIn: 'fade', animOut: 'fade' },
   { name: 'Subtitle', preview: 'text-base font-medium', fontSize: 64, fontWeight: 500 },
   { name: 'Body text', preview: 'text-sm', fontSize: 44, fontWeight: 400 },
-  { name: 'Caption', preview: 'text-sm font-semibold bg-black/70 px-1.5 rounded', fontSize: 52, fontWeight: 600, bg: '#000000b3', animIn: 'slide-up', animOut: 'fade' },
-  { name: 'Pop title', preview: 'text-xl font-black text-tally', fontSize: 130, fontWeight: 900, color: '#FFB547', animIn: 'pop', animOut: 'zoom', shadow: true },
-  { name: 'Lower third', preview: 'text-sm font-bold bg-white text-ink-950 px-1.5 rounded', fontSize: 56, fontWeight: 700, bg: '#ffffff', color: '#0F1522', align: 'left', animIn: 'slide-left', animOut: 'slide-left' },
+  { name: 'Caption', preview: 'text-sm font-semibold text-white bg-black/70 px-1.5 rounded', fontSize: 52, fontWeight: 600, bg: '#000000b3', animIn: 'slide-up', animOut: 'fade' },
+  { name: 'Pop title', preview: 'text-xl font-black text-brand-blue', fontSize: 130, fontWeight: 900, color: '#00A0F5', animIn: 'pop', animOut: 'zoom', shadow: true },
+  { name: 'Lower third', preview: 'text-sm font-bold bg-white text-fg px-1.5 rounded ring-1 ring-ink-500', fontSize: 56, fontWeight: 700, bg: '#ffffff', color: '#0F1522', align: 'left', animIn: 'slide-left', animOut: 'slide-left' },
   { name: 'Quote', preview: 'text-base italic font-serif', font: 'Georgia', fontSize: 72, fontWeight: 400, italic: true, animIn: 'fade', animOut: 'fade' },
 ]
 
@@ -103,7 +103,7 @@ export const TextPanel = observer(function TextPanel() {
   )
 })
 
-const SWATCHES = ['#000000', '#ffffff', '#0F1522', '#1E3A5F', '#2F5D50', '#6B2D3C', '#FFB547', '#F4E9D8']
+const SWATCHES = ['#000000', '#ffffff', '#111111', '#ededed', '#1E293B', '#4C62E1', '#00A0F5', '#0063D8']
 
 export const CanvasPanel = observer(function CanvasPanel() {
   const store = useStore()
@@ -131,7 +131,7 @@ export const CanvasPanel = observer(function CanvasPanel() {
         <div className="flex flex-wrap gap-2">
           {SWATCHES.map((c) => (
             <button key={c} aria-label={`Background ${c}`} onClick={() => store.setProject({ background: c })}
-              className={`h-8 w-8 rounded-md border ${project.background === c ? 'ring-2 ring-tally ring-offset-2 ring-offset-ink-800' : 'border-white/15'}`} style={{ background: c }} />
+              className={`h-8 w-8 rounded-md border ${project.background === c ? 'ring-2 ring-tally ring-offset-2 ring-offset-white' : 'border-ink-500'}`} style={{ background: c }} />
           ))}
         </div>
         <ColorField label="Custom colour" value={project.background} onStart={() => store.checkpoint()} onChange={(v) => store.setProject({ background: v }, false)} />

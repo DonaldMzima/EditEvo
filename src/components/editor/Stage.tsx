@@ -30,19 +30,19 @@ export const Stage = observer(function Stage() {
 
   return (
     <div
-      className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center p-4 sm:p-8"
+      className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center p-3"
       onDragOver={(e) => { e.preventDefault(); setDrag(true) }}
       onDragLeave={(e) => { if (e.currentTarget === e.target) setDrag(false) }}
       onDrop={onDrop}
     >
-      <div ref={box} className="absolute inset-4 flex items-center justify-center sm:inset-8">
+      <div ref={box} className="absolute inset-3 flex items-center justify-center">
         <div ref={host} aria-label="Video canvas" role="img" />
       </div>
       {store.loaded && store.clips.length === 0 && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-8 text-center">
           <div>
-            <p className="text-lg font-medium text-fg">Add a video, image or song to start</p>
-            <p className="mt-1 text-sm text-fg-muted">Drop files here, or open Media to upload.</p>
+            <p className="text-lg font-medium text-white">Add a video, image or song to start</p>
+            <p className="mt-1 text-sm text-white/70">Drop files here, or open Media to upload.</p>
           </div>
         </div>
       )}

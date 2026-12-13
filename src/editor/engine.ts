@@ -44,7 +44,7 @@ interface Node {
   anim: AnimState
 }
 
-const ACCENT = '#FFB547'
+const ACCENT = '#00A0F5' // the project's original selection blue
 // MP4 is only offered when the browser writes H.264, so the file really plays everywhere.
 const MIMES = [
   'video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a',
@@ -125,7 +125,7 @@ export class Engine {
     const k = 1 / this.scale
     o.set({
       cornerSize: 11 * k, touchCornerSize: 30 * k, borderScaleFactor: 1.5 * k, padding: 0,
-      cornerStyle: 'circle', transparentCorners: false, cornerColor: '#fff', cornerStrokeColor: ACCENT,
+      cornerStyle: 'circle', transparentCorners: false, cornerColor: '#fff', cornerStrokeColor: '#0063D8',
       borderColor: ACCENT, lockScalingFlip: true,
     })
     o.setControlsVisibility(c.type === 'text' ? { mt: false, mb: false } : { mt: false, mb: false, ml: false, mr: false })

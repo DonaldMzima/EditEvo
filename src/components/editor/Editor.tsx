@@ -47,7 +47,7 @@ const Editor = observer(function Editor() {
   useEffect(() => { if (!store.selectedId && sheet === 'edit') setSheet(null) }, [store.selectedId, sheet])
 
   return (
-    <div className="flex h-[100dvh] flex-col overflow-hidden bg-ink-800">
+    <div className="flex h-[100dvh] flex-col overflow-hidden bg-white">
       <TopBar onExport={() => setExporting(true)} />
       <div className="flex min-h-0 flex-1">
         {/* desktop: rail + panel */}
@@ -55,18 +55,18 @@ const Editor = observer(function Editor() {
           {TABS.map((t) => (
             <button key={t.id} onClick={() => store.setPanel(t.id)} aria-pressed={store.panel === t.id}
               className={`flex h-14 w-14 flex-col items-center justify-center gap-1 rounded-xl text-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tally/70 ${
-                store.panel === t.id ? 'bg-ink-700 text-fg' : 'text-fg-muted hover:bg-ink-800 hover:text-fg'}`}>
+                store.panel === t.id ? 'bg-ink-600 text-fg' : 'text-fg-muted hover:bg-ink-700 hover:text-fg'}`}>
               <t.icon size={20} className={store.panel === t.id ? 'text-tally' : ''} />{t.label}
             </button>
           ))}
         </nav>
-        <aside aria-label={`${store.panel} panel`} className="hidden w-[288px] shrink-0 overflow-y-auto border-r border-ink-600/70 bg-ink-800 lg:block">
+        <aside aria-label={`${store.panel} panel`} className="hidden w-[288px] shrink-0 overflow-y-auto border-r border-ink-600/70 bg-white lg:block">
           <Current />
         </aside>
-        <main className="flex min-w-0 flex-1 flex-col">
+        <main className="flex min-w-0 flex-1 flex-col bg-ink-700">
           <div className="flex min-h-0 flex-1"><Stage /></div>
         </main>
-        <aside aria-label="Inspector" className="hidden w-[300px] shrink-0 overflow-y-auto border-l border-ink-600/70 bg-ink-800 xl:block">
+        <aside aria-label="Inspector" className="hidden w-[300px] shrink-0 overflow-y-auto border-l border-ink-600/70 bg-white xl:block">
           <Inspector />
         </aside>
       </div>
@@ -86,8 +86,8 @@ const Editor = observer(function Editor() {
       </nav>
       {sheet && (
         <div role="dialog" aria-label={sheet === 'edit' ? 'Edit clip' : `${sheet} panel`}
-          className="fixed inset-x-0 bottom-14 z-40 max-h-[58dvh] overflow-y-auto rounded-t-2xl border-t border-ink-500 bg-ink-800 shadow-pop xl:hidden">
-          <div className="sticky top-0 z-10 flex justify-end bg-ink-800/95 p-1 backdrop-blur">
+          className="fixed inset-x-0 bottom-14 z-40 max-h-[58dvh] overflow-y-auto rounded-t-2xl border-t border-ink-500 bg-white shadow-pop xl:hidden">
+          <div className="sticky top-0 z-10 flex justify-end bg-white/95 p-1 backdrop-blur">
             <button className="icon-btn" onClick={() => setSheet(null)} aria-label="Close panel"><MdClose size={18} /></button>
           </div>
           {sheet === 'edit' ? <Inspector /> : (() => { const P = PANELS[sheet]; return <P /> })()}
@@ -105,7 +105,7 @@ const Toasts = observer(function Toasts() {
   return (
     <div aria-live="polite" className="pointer-events-none fixed bottom-20 left-1/2 z-50 flex w-[min(440px,calc(100vw-24px))] -translate-x-1/2 flex-col gap-2">
       {store.toasts.map((t) => (
-        <div key={t.id} className={`pointer-events-auto flex items-start gap-3 rounded-xl px-4 py-3 text-sm shadow-pop ${t.tone === 'error' ? 'bg-[#3A1E26] text-[#FFD4D4]' : 'bg-ink-600 text-fg'}`}>
+        <div key={t.id} className={`pointer-events-auto flex items-start gap-3 rounded-xl px-4 py-3 text-sm shadow-pop ${t.tone === 'error' ? 'border border-red-200 bg-red-50 text-red-800' : 'border border-ink-600 bg-white text-fg'}`}>
           <span className="flex-1">{t.text}</span>
           <button onClick={() => store.dismiss(t.id)} aria-label="Dismiss" className="opacity-70 hover:opacity-100"><MdClose size={16} /></button>
         </div>

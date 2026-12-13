@@ -1,19 +1,23 @@
 import type { Config } from 'tailwindcss'
 
+// EditEvo's original palette: white + slate surfaces, brand indigo hsla(231,71%,59%),
+// #00a0f5 selection blue, slate-600 timeline bars and a red-400 playhead.
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        ink: { 950: '#0B101A', 900: '#0F1522', 800: '#161E2E', 700: '#1C263A', 600: '#243049', 500: '#33405E', 400: '#4A587A' },
-        fg: { DEFAULT: '#E7EAF2', muted: '#97A1B8', faint: '#65708A' },
-        tally: { DEFAULT: '#FFB547', deep: '#E8961C' },
-        track: { video: '#5B8DEF', image: '#34C3A6', text: '#FFB547', audio: '#A07CF0' },
-        danger: '#FF6B6B',
+        ink: { 950: '#0F172A', 900: '#FFFFFF', 800: '#FFFFFF', 700: '#F1F5F9', 600: '#E2E8F0', 500: '#CBD5E1', 400: '#94A3B8' },
+        fg: { DEFAULT: '#0F172A', muted: '#475569', faint: '#64748B' },
+        tally: { DEFAULT: 'hsl(231 71% 59%)', deep: 'hsl(231 60% 50%)' },
+        brand: { blue: '#00A0F5', deep: '#0063D8' },
+        track: { video: '#475569', image: '#475569', text: '#475569', audio: '#475569' },
+        playhead: '#F87171',
+        danger: '#EF4444',
       },
       fontFamily: { sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'] },
       fontSize: { '2xs': ['0.6875rem', '1rem'] },
-      boxShadow: { pop: '0 12px 40px -8px rgba(3,6,14,.7), 0 0 0 1px rgba(255,255,255,.06)' },
+      boxShadow: { pop: '0 2px 15px -3px rgba(15,23,42,.08), 0 10px 30px -4px rgba(15,23,42,.12)' },
     },
   },
   plugins: [],

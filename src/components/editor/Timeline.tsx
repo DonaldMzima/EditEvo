@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react'
 import {
   MdPlayArrow, MdPause, MdSkipPrevious, MdSkipNext, MdContentCut, MdZoomIn, MdZoomOut, MdFitScreen,
@@ -11,14 +11,21 @@ import { Waveform } from './Waveform'
 const ROW = 46
 const RULER = 28
 const PAD = 16 // left padding so clips at 0s aren't glued to the edge
-const COLORS = { video: 'bg-track-video', image: 'bg-track-image', text: 'bg-track-text', audio: 'bg-track-audio' }
+const COLORS = { video: 'bg-slate-600', image: 'bg-slate-600', text: 'bg-slate-600', audio: 'bg-slate-600' }
 const ICONS = { video: MdMovie, image: MdImage, text: MdTitle, audio: MdAudiotrack }
 
 export const Timeline = observer(function Timeline() {
   const store = useStore()
   const scroller = useRef<HTMLDivElement>(null)
+  const [viewW, setViewW] = useState(0)
   const pps = store.pxPerSec
-  const width = PAD * 2 + (store.duration / 1000) * pps + 240
+  // the track area always spans the full panel, and grows past it when the edit is long
+  const width = Math.max(viewW, PAD * 2 + (store.duration / 1000) * pps + 240)
+  useEffect(() => {
+    const ro = new ResizeObserver(([e]) => setViewW(e.contentRect.width))
+    ro.observe(scroller.current!)
+    return () => ro.disconnect()
+  }, [])
   const rows = [...store.clips].reverse()
 
   const timeAt = (clientX: number) => {
@@ -93,7 +100,7 @@ const Transport = observer(function Transport({ onFit }: { onFit: () => void }) 
     <div className="flex h-12 shrink-0 items-center gap-1 border-b border-ink-600/70 px-2">
       <button className="icon-btn" onClick={() => { store.engine?.pause(); store.setTime(0) }} aria-label="Jump to start" title="Jump to start (Home)"><MdSkipPrevious size={20} /></button>
       <button onClick={store.togglePlay} aria-label={store.playing ? 'Pause' : 'Play'} title="Play or pause (Space)"
-        className="flex h-9 w-9 items-center justify-center rounded-full bg-fg text-ink-950 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tally/70">
+        className="flex h-9 w-9 items-center justify-center rounded-full bg-tally text-white shadow-[0_4px_9px_-4px_rgba(76,98,225,.8)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tally/70">
         {store.playing ? <MdPause size={22} /> : <MdPlayArrow size={22} />}
       </button>
       <button className="icon-btn" onClick={() => { store.engine?.pause(); store.setTime(store.duration) }} aria-label="Jump to end" title="Jump to end (End)"><MdSkipNext size={20} /></button>
@@ -123,15 +130,15 @@ const Ruler = memo(function Ruler({ pps, width, onPointerDown }: { pps: number; 
   const minor = step / 5
   const count = Math.ceil((width - PAD) / (minor * pps))
   return (
-    <div className="sticky top-0 z-20 cursor-text border-b border-ink-600/70 bg-ink-900/95 backdrop-blur" style={{ height: RULER }} onPointerDown={onPointerDown}>
+    <div className="sticky top-0 z-20 cursor-text border-b border-ink-600/70 bg-white/95 backdrop-blur" style={{ height: RULER }} onPointerDown={onPointerDown}>
       <svg width={width} height={RULER} className="block" aria-hidden="true">
         {Array.from({ length: count }, (_, i) => {
           const x = PAD + i * minor * pps
           const major = i % 5 === 0
           return (
             <g key={i}>
-              <line x1={x} x2={x} y1={major ? 14 : 21} y2={RULER} stroke={major ? '#4A587A' : '#33405E'} />
-              {major && <text x={x + 4} y={12} fontSize={10} fill="#97A1B8" className="tnum">{formatTime(i * minor * 1000, step < 1)}</text>}
+              <line x1={x} x2={x} y1={major ? 14 : 21} y2={RULER} stroke={major ? '#94A3B8' : '#CBD5E1'} />
+              {major && <text x={x + 4} y={12} fontSize={10} fill="#64748B" className="tnum">{formatTime(i * minor * 1000, step < 1)}</text>}
             </g>
           )
         })}
@@ -152,8 +159,8 @@ const Playhead = observer(function Playhead({ scroller }: { scroller: React.RefO
   }, [x, store.playing, scroller])
   return (
     <div className="pointer-events-none absolute bottom-0 top-0 z-30" style={{ transform: `translateX(${x}px)` }}>
-      <div className="absolute -left-[6px] top-[14px] h-3 w-3 rotate-45 rounded-sm bg-tally" />
-      <div className="absolute -left-px top-[18px] bottom-0 w-[2px] bg-tally" />
+      <div className="absolute -left-[6px] top-[14px] h-3 w-3 rotate-45 rounded-sm bg-playhead" />
+      <div className="absolute -left-px top-[18px] bottom-0 w-[2px] bg-playhead" />
     </div>
   )
 })
@@ -215,19 +222,19 @@ const ClipRow = observer(function ClipRow({ clip: c, store }: { clip: Clip; stor
     : undefined
 
   return (
-    <div className="relative border-b border-ink-700/60" style={{ height: ROW }}>
+    <div className="relative border-b border-ink-700" style={{ height: ROW }}>
       <div
         role="button" tabIndex={0} aria-pressed={selected}
         aria-label={`${c.name}, ${formatTime(c.start)} to ${formatTime(c.end)}`}
         onKeyDown={(e) => { if (e.key === 'Enter') store.select(c.id) }}
         onPointerDown={begin('move')}
-        className={`group absolute top-1.5 flex cursor-grab items-center overflow-hidden rounded-md text-xs font-medium text-ink-950 active:cursor-grabbing focus-visible:outline-none ${COLORS[c.type]} ${
-          selected ? 'ring-2 ring-white ring-offset-1 ring-offset-ink-900' : 'opacity-90 hover:opacity-100'}`}
+        className={`group absolute top-1.5 flex cursor-grab items-center overflow-hidden rounded-md text-xs font-medium text-white active:cursor-grabbing focus-visible:outline-none ${COLORS[c.type]} ${
+          selected ? '!bg-slate-800 ring-2 ring-tally ring-offset-1 ring-offset-white' : 'hover:bg-slate-700'}`}
         style={{ left, width: w, height: ROW - 12 }}
       >
-        {bg && <div className="absolute inset-0 opacity-45 mix-blend-multiply" style={bg} />}
+        {bg && <div className="absolute inset-0 opacity-35 mix-blend-luminosity" style={bg} />}
         {c.type === 'audio' && asset?.peaks && src > 0 && (
-          <Waveform peaks={asset.peaks} from={c.offset / src} to={(c.offset + c.end - c.start) / src} className="absolute inset-x-0 inset-y-1 h-[calc(100%-8px)] w-full text-ink-950/45" />
+          <Waveform peaks={asset.peaks} from={c.offset / src} to={(c.offset + c.end - c.start) / src} className="absolute inset-x-0 inset-y-1 h-[calc(100%-8px)] w-full text-white/35" />
         )}
         <span className="relative flex min-w-0 items-center gap-1.5 px-3">
           <Icon size={14} className="shrink-0" />
@@ -235,11 +242,11 @@ const ClipRow = observer(function ClipRow({ clip: c, store }: { clip: Clip; stor
         </span>
         <span onPointerDown={begin('trim-l')} aria-hidden="true"
           className="absolute inset-y-0 left-0 w-2.5 cursor-ew-resize bg-black/0 transition-colors hover:bg-black/25 group-aria-pressed:bg-black/20">
-          <span className="absolute inset-y-2 left-1 w-0.5 rounded bg-ink-950/50" />
+          <span className="absolute inset-y-2 left-1 w-0.5 rounded bg-white/70" />
         </span>
         <span onPointerDown={begin('trim-r')} aria-hidden="true"
           className="absolute inset-y-0 right-0 w-2.5 cursor-ew-resize bg-black/0 transition-colors hover:bg-black/25 group-aria-pressed:bg-black/20">
-          <span className="absolute inset-y-2 right-1 w-0.5 rounded bg-ink-950/50" />
+          <span className="absolute inset-y-2 right-1 w-0.5 rounded bg-white/70" />
         </span>
       </div>
     </div>

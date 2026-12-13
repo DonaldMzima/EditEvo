@@ -17,7 +17,7 @@ export default function App({ Component, pageProps }: AppProps) {
     </div>
   )
   return authEnabled ? (
-    <ClerkProvider {...pageProps} appearance={{ variables: { colorPrimary: '#FFB547', colorBackground: '#161E2E', colorForeground: '#E7EAF2', colorInput: '#0F1522', colorInputForeground: '#E7EAF2', colorPrimaryForeground: '#0B101A' } }}>
+    <ClerkProvider {...pageProps} appearance={{ variables: { colorPrimary: 'hsl(231 71% 59%)' } }}>
       {page}
     </ClerkProvider>
   ) : page

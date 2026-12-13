@@ -15,7 +15,7 @@ const ANIMS: { value: AnimKind; label: string }[] = [
 ]
 const FILTER_NAMES: Record<string, string> = { none: 'Original', mono: 'Mono', sepia: 'Sepia', vivid: 'Vivid', warm: 'Warm', cool: 'Cool', faded: 'Faded', invert: 'Invert' }
 const TYPE_LABEL = { video: 'Video', image: 'Image', audio: 'Audio', text: 'Text' }
-const TYPE_DOT = { video: 'bg-track-video', image: 'bg-track-image', audio: 'bg-track-audio', text: 'bg-track-text' }
+const TYPE_DOT = { video: 'bg-brand-blue', image: 'bg-brand-blue', audio: 'bg-brand-blue', text: 'bg-brand-blue' }
 
 export const Inspector = observer(function Inspector() {
   const store = useStore()
@@ -69,7 +69,7 @@ export const Inspector = observer(function Inspector() {
                 { value: 'right', label: <MdFormatAlignRight size={16} />, title: 'Align right' }]} />
             </div>
             <button aria-pressed={c.italic} onClick={() => set({ italic: !c.italic })}
-              className={`h-8 w-10 rounded-lg font-serif italic ${c.italic ? 'bg-ink-600 text-fg' : 'bg-ink-900 text-fg-muted'}`} title="Italic">I</button>
+              className={`h-8 w-10 rounded-lg font-serif italic ${c.italic ? 'bg-white text-fg shadow-sm ring-1 ring-ink-500' : 'bg-ink-700 text-fg-muted'}`} title="Italic">I</button>
           </div>
           <ColorField label="Colour" value={c.color.slice(0, 7)} onStart={begin} onChange={(v) => live({ color: v })} />
           <Toggle label="Background box" checked={!!c.bg} onChange={(on) => set({ bg: on ? '#000000b3' : '' })} />
